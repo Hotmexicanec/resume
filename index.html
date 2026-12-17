@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Резюме — Кеца Тимур</title>
+<style>
+  :root { --bg:#0b1020; --panel:#141d32; --text:#edf2ff; --muted:#aab6d3; --accent:#7c9cff; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; padding:36px 16px; color:var(--text);
+    overflow-x:hidden; -webkit-text-size-adjust:100%;
+    background:radial-gradient(circle at 15% 10%,#26365d 0,transparent 34%),linear-gradient(145deg,#090d18,#121a2d);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  html { overflow-x:hidden; }
+  .page { max-width:850px; width:100%; margin:auto; }
+  .word { display:inline-block; white-space:nowrap; }
+  h1,h2,h3,p,li { overflow-wrap:anywhere; }
+  .resume {
+    position:relative; overflow:hidden; padding:clamp(22px,5vw,48px);
+    background:rgba(20,29,50,.94); border:1px solid #344364; border-radius:24px;
+    box-shadow:0 24px 80px #0008;
+  }
+  .eyebrow { color:#91aaff; letter-spacing:.18em; text-transform:uppercase; font-size:.76rem; font-weight:800; }
+  h1 { margin:10px 0 4px; font-size:clamp(2.1rem,7vw,3.5rem); letter-spacing:-.05em; }
+  .role { color:#b9c8ff; font-size:1.1rem; margin:0 0 28px; }
+  h2 { color:#a9bcff; font-size:1.03rem; margin:26px 0 9px; }
+  p, li { color:var(--muted); line-height:1.7; }
+  ul { margin:8px 0 0; padding-left:22px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); gap:12px; }
+  .skill { border:1px solid #344364; border-radius:15px; padding:15px; background:#ffffff08; }
+  .skill h3 { margin:0 0 6px; font-size:1rem; color:#e8edff; }
+  .skill p { margin:0; font-size:.93rem; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+  button { border:0; border-radius:12px; padding:13px 20px; font-weight:800; font-size:1rem; cursor:pointer; transition:transform .18s,filter .18s; }
+  button:hover { transform:translateY(-2px); filter:brightness(1.1); }
+  button:focus-visible { outline:3px solid white; outline-offset:3px; }
+  #accept { background:#83e3b0; color:#092218; }
+  #reject { background:#ff7d88; color:#2a090d; }
+  #status { min-height:35px; margin:20px 0 0; font-weight:800; color:#fff; font-size:1.2rem; }
+  #pacman {
+    position:absolute; z-index:5; width:30px; height:30px; display:none; pointer-events:none;
+    background:#ffd84d; border-radius:50%; transform:translate(-50%,-50%) scaleX(var(--dir,1));
+    clip-path:polygon(0 0,100% 0,100% 35%,62% 50%,100% 65%,100% 100%,0 100%);
+    filter:drop-shadow(0 2px 5px #0008);
+  }
+  #pacman.chomp { animation:chomp .18s infinite alternate; }
+  @keyframes chomp { from { clip-path:polygon(0 0,100% 0,100% 40%,65% 50%,100% 60%,100% 100%,0 100%); } to { clip-path:polygon(0 0,100% 0,100% 48%,78% 50%,100% 52%,100% 100%,0 100%); } }
+  .eaten { opacity:0 !important; }
+  .balloon {
+    position:fixed; top:100vh; top:100dvh; margin-top:20px; width:var(--w,42px); height:var(--h,54px); border-radius:50% 50% 46% 46%;
+    z-index:10; animation:floatUp var(--duration) linear forwards; pointer-events:none;
+    box-shadow:inset -7px -5px 0 #00000016;
+  }
+  .balloon::before { content:""; position:absolute; left:calc(50% - 4px); bottom:-8px; border-left:4px solid transparent; border-right:4px solid transparent; border-top:9px solid currentColor; }
+  .balloon::after { content:""; position:absolute; left:50%; top:100%; height:75px; border-left:1px solid #ffffff90; }
+  @keyframes floatUp { 0% { transform:translate(0,0) rotate(-6deg); } 50% { transform:translate(calc(var(--drift) * .5),calc(var(--rise) * -.5)) rotate(8deg); } 100% { transform:translate(var(--drift),calc(var(--rise) * -1)) rotate(-8deg); } }
+  .small { font-size:.85rem; color:#8291b3; margin-top:22px; }
+  @media (max-width:600px) {
+    body { padding:14px 10px calc(14px + env(safe-area-inset-bottom)); }
+    .resume { border-radius:18px; }
+    .role { font-size:1rem; margin-bottom:20px; }
+    ul { padding-left:18px; }
+    .actions { flex-direction:column; }
+    .actions button { width:100%; padding:15px 20px; }
+    #pacman { width:24px; height:24px; }
+    #status { font-size:1.05rem; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <article class="resume" id="resume">
+    <div id="pacman" aria-hidden="true"></div>
+    <div class="eyebrow">Особисте резюме</div>
+    <h1>Кеца Тимур</h1>
+    <p class="role">IT • Web Development • Vibe Coding</p>
+
+    <section class="eatable">
+      <h2>Про себе</h2>
+      <p>Креативний, відповідальний та цілеспрямований. Цікавлюся програмуванням, веброзробкою, дизайном і цифровими технологіями. Створюю власні цифрові проєкти за допомогою AI та вайбкодингу, постійно вивчаю нові інструменти й розвиваю свої навички.</p>
+    </section>
+
+    <section class="eatable">
+      <h2>Професійні навички та інтереси</h2>
+      <div class="grid">
+        <div class="skill"><h3>01. Розробка (Developer)</h3><p>HTML, CSS, JavaScript, створення сайтів і вебзастосунків, робота з AI та вайбкодингом.</p></div>
+        <div class="skill"><h3>02. Дизайн (UI/UX Designer)</h3><p>Розробка дизайну інтерфейсів, підбір кольорів та оформлення сайтів, зручність користування.</p></div>
+        <div class="skill"><h3>03. Тестування (QA Engineer)</h3><p>Перевірка роботи сайтів, пошук помилок і тестування функціоналу.</p></div>
+        <div class="skill"><h3>04. Менеджмент і SMM</h3><p>Ведення соціальних мереж, створення контенту та організація роботи над проєктами.</p></div>
+        <div class="skill"><h3>05. Вайбкодинг</h3><p>Створення проєктів за допомогою штучного інтелекту, генерація та вдосконалення коду, розробка цифрових продуктів.</p></div>
+      </div>
+    </section>
+
+    <section class="eatable">
+      <h2>Досвід і проєкти</h2>
+      <ul>
+        <li>Створення власних вебпроєктів та онлайн-інструментів.</li>
+        <li>Робота з GitHub.</li>
+        <li>Розробка відеоредактора та відеорозділювача.</li>
+        <li>Ведення Telegram-каналів і TikTok.</li>
+      </ul>
+    </section>
+
+    <section class="eatable">
+      <h2>Освіта</h2>
+      <ul>
+        <li>Навчаюся у 9 класі.</li>
+        <li>Повна загальна середня освіта — у процесі здобуття.</li>
+        <li>Самостійно вивчаю програмування, веброзробку та штучний інтелект.</li>
+        <li>Здобуваю практичні навички через створення власних IT-проєктів.</li>
+      </ul>
+    </section>
+
+    <section class="eatable">
+      <h2>Особисті якості</h2>
+      <p>Креативність, логічне мислення, самостійність, наполегливість, відповідальність і бажання навчатися.</p>
+    </section>
+
+    <section class="eatable">
+      <h2>Мета</h2>
+      <p>Розвиватися у сфері IT, створювати сучасні цифрові продукти та вдосконалювати навички програмування, дизайну й управління проєктами.</p>
+    </section>
+
+    <div class="actions" id="actions">
+      <button id="accept" type="button">Прийняти на роботу</button>
+      <button id="reject" type="button">Відмовити</button>
+    </div>
+    <p id="status" aria-live="polite"></p>
+    <p class="small eatable">Дякую за увагу до мого резюме.</p>
+  </article>
+</main>
+<script>
+const resume = document.getElementById('resume');
+const pacman = document.getElementById('pacman');
+const statusLine = document.getElementById('status');
+const actions = document.getElementById('actions');
+let busy = false;
+
+/* ---------- Звук (WebAudio, без файлов) ---------- */
+let ac;
+function audio() {
+  try {
+    if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (C) ac = new C(); }
+    if (ac && ac.state === 'suspended') ac.resume();
+  } catch (e) {}
+  return ac;
+}
+function tone(freq, dur, type = 'sine', vol = 0.15, endFreq = null, delay = 0) {
+  if (!ac) return;
+  const t = ac.currentTime + delay;
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t);
+  if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(ac.destination);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+const sfx = {
+  fanfare() { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, 0.22, 'triangle', 0.18, null, i * 0.12)); },
+  pop() { tone(500 + Math.random() * 500, 0.1, 'triangle', 0.08, 120); },
+  start() { [262, 330, 392, 523].forEach((f, i) => tone(f, 0.12, 'square', 0.07, null, i * 0.1)); },
+  chomp(flip) { flip ? tone(520, 0.09, 'square', 0.06, 260) : tone(260, 0.09, 'square', 0.06, 520); },
+  sad() { [392, 349, 311, 262].forEach((f, i) => tone(f, 0.35, 'sawtooth', 0.09, f * 0.94, i * 0.3)); }
+};
+
+/* ---------- Разбивка на буквы (слова не рвутся, пробелы переносятся) ---------- */
+function splitTextIntoLetters() {
+  document.querySelectorAll('.eatable').forEach(section => {
+    const walker = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) if (walker.currentNode.textContent.trim()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      const fragment = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(token => {
+        if (!token) return;
+        if (/^\s+$/.test(token)) { fragment.appendChild(document.createTextNode(' ')); return; }
+        const word = document.createElement('span');
+        word.className = 'word';
+        [...token].forEach(char => {
+          const span = document.createElement('span');
+          span.className = 'letter';
+          span.textContent = char;
+          word.appendChild(span);
+        });
+        fragment.appendChild(word);
+      });
+      node.parentNode.replaceChild(fragment, node);
+    });
+  });
+}
+splitTextIntoLetters();
+
+/* ---------- Принять: шарики ---------- */
+const COLORS = ['#ff5b6e', '#ffb84d', '#ffe14d', '#5be08f', '#4dc9ff', '#7c9cff', '#c070ff', '#ff6fd0', '#ff8a4d'];
+document.getElementById('accept').addEventListener('click', () => {
+  if (busy) return;
+  busy = true;
+  audio();
+  sfx.fanfare();
+  statusLine.textContent = 'ЮПІІІІІ! Вітаємо в команді! 🎉';
+  actions.style.display = 'none';
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const small = vw < 600;
+  for (let i = 0; i < 40; i++) {
+    setTimeout(() => {
+      const balloon = document.createElement('div');
+      balloon.className = 'balloon';
+      const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      const scale = (small ? 0.8 : 1) * (0.8 + Math.random() * 0.7);
+      balloon.style.background = color;
+      balloon.style.color = color;
+      balloon.style.left = `${Math.random() * (vw - 50)}px`;
+      balloon.style.setProperty('--w', `${42 * scale}px`);
+      balloon.style.setProperty('--h', `${54 * scale}px`);
+      balloon.style.setProperty('--rise', `${vh + 260}px`);
+      balloon.style.setProperty('--duration', `${4.5 + Math.random() * 3.5}s`);
+      balloon.style.setProperty('--drift', `${-70 + Math.random() * 140}px`);
+      document.body.appendChild(balloon);
+      sfx.pop();
+      setTimeout(() => balloon.remove(), 9000);
+    }, i * 110);
+  }
+});
+
+/* ---------- Отказать: Пакман едет СНИЗУ вверх ---------- */
+document.getElementById('reject').addEventListener('click', async () => {
+  if (busy) return;
+  busy = true;
+  audio();
+  sfx.start();
+  actions.style.display = 'none';
+  statusLine.textContent = 'Відмовили? Пакман уже прямує до резюме…';
+  // от последней буквы к первой = снизу вверх
+  const letters = [...document.querySelectorAll('.letter')].reverse();
+  const base0 = resume.getBoundingClientRect();
+  pacman.style.left = '50%';
+  pacman.style.top = `${base0.height - 10}px`;
+  pacman.style.display = 'block';
+  pacman.classList.add('chomp');
+  await new Promise(r => setTimeout(r, 500));
+  let prevX = null, n = 0;
+  for (const letter of letters) {
+    const r = letter.getBoundingClientRect();
+    const base = resume.getBoundingClientRect();
+    const x = r.left - base.left + r.width / 2;
+    if (prevX !== null && Math.abs(x - prevX) > 1) pacman.style.setProperty('--dir', x < prevX ? -1 : 1);
+    prevX = x;
+    pacman.style.left = `${x}px`;
+    pacman.style.top = `${r.top - base.top + r.height / 2}px`;
+    letter.classList.add('eaten');
+    if (n++ % 3 === 0) sfx.chomp(n % 2 === 0);
+    // держим Пакмана в центре экрана
+    const target = r.top + window.scrollY - window.innerHeight / 2;
+    if (Math.abs(target - window.scrollY) > window.innerHeight / 4) window.scrollTo({ top: target });
+    await new Promise(resolve => setTimeout(resolve, 20));
+  }
+  pacman.style.display = 'none';
+  sfx.sad();
+  statusLine.textContent = 'Резюме з’їдено. Можливо, варто було подумати ще раз. 👾';
+});
+</script>
+</body>
+</html>
